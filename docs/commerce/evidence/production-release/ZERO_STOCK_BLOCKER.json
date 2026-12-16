@@ -1,0 +1,329 @@
+{
+  "database": "ayra_production",
+  "generatedAt": "2026-12-16T10:38:54.405Z",
+  "totals": {
+    "products": 24,
+    "variants": 154,
+    "variantsWithStock": 0,
+    "variantsZeroStock": 154
+  },
+  "products": [
+    {
+      "product": "demo-bracelet-01",
+      "title": "Riviera Tennis Bracelet",
+      "status": "active",
+      "variants": 1,
+      "withStock": 0,
+      "priceMinPaise": 399900,
+      "priceMaxPaise": 399900,
+      "sampleSkus": [
+        "demo-bracelet-01--standard"
+      ]
+    },
+    {
+      "product": "demo-bracelet-02",
+      "title": "Celine Sculpted Bangle",
+      "status": "active",
+      "variants": 3,
+      "withStock": 0,
+      "priceMinPaise": 199900,
+      "priceMaxPaise": 199900,
+      "sampleSkus": [
+        "demo-bracelet-02--l",
+        "demo-bracelet-02--s",
+        "demo-bracelet-02--m"
+      ]
+    },
+    {
+      "product": "demo-bracelet-03",
+      "title": "Alba Faux-Pearl Station Bracelet",
+      "status": "active",
+      "variants": 2,
+      "withStock": 0,
+      "priceMinPaise": 149900,
+      "priceMaxPaise": 149900,
+      "sampleSkus": [
+        "demo-bracelet-03--yellow-gold",
+        "demo-bracelet-03--rose-gold"
+      ]
+    },
+    {
+      "product": "demo-bracelet-04",
+      "title": "Siena Rope Chain Bracelet",
+      "status": "active",
+      "variants": 2,
+      "withStock": 0,
+      "priceMinPaise": 109900,
+      "priceMaxPaise": 119900,
+      "sampleSkus": [
+        "demo-bracelet-04--17-5-cm",
+        "demo-bracelet-04--16-5-cm"
+      ]
+    },
+    {
+      "product": "demo-bracelet-05",
+      "title": "Vogue Half-Bezel Crystal Line",
+      "status": "active",
+      "variants": 2,
+      "withStock": 0,
+      "priceMinPaise": 299900,
+      "priceMaxPaise": 329900,
+      "sampleSkus": [
+        "demo-bracelet-05--16-5-cm",
+        "demo-bracelet-05--17-5-cm"
+      ]
+    },
+    {
+      "product": "demo-bracelet-06",
+      "title": "Aria Pavé Crest Bangle",
+      "status": "active",
+      "variants": 2,
+      "withStock": 0,
+      "priceMinPaise": 249900,
+      "priceMaxPaise": 249900,
+      "sampleSkus": [
+        "demo-bracelet-06--m",
+        "demo-bracelet-06--s"
+      ]
+    },
+    {
+      "product": "demo-earrings-01",
+      "title": "Lumière Drop Earrings",
+      "status": "active",
+      "variants": 2,
+      "withStock": 0,
+      "priceMinPaise": 189900,
+      "priceMaxPaise": 189900,
+      "sampleSkus": [
+        "demo-earrings-01--white-gold",
+        "demo-earrings-01--yellow-gold"
+      ]
+    },
+    {
+      "product": "demo-earrings-02",
+      "title": "Onda Sculpted Hoops",
+      "status": "active",
+      "variants": 2,
+      "withStock": 0,
+      "priceMinPaise": 139900,
+      "priceMaxPaise": 159900,
+      "sampleSkus": [
+        "demo-earrings-02--small",
+        "demo-earrings-02--medium"
+      ]
+    },
+    {
+      "product": "demo-earrings-03",
+      "title": "Iris Bezel Crystal Studs",
+      "status": "active",
+      "variants": 3,
+      "withStock": 0,
+      "priceMinPaise": 149900,
+      "priceMaxPaise": 159900,
+      "sampleSkus": [
+        "demo-earrings-03--rose-gold",
+        "demo-earrings-03--white-gold",
+        "demo-earrings-03--yellow-gold"
+      ]
+    },
+    {
+      "product": "demo-earrings-04",
+      "title": "Maren Huggie Links",
+      "status": "active",
+      "variants": 2,
+      "withStock": 0,
+      "priceMinPaise": 119900,
+      "priceMaxPaise": 119900,
+      "sampleSkus": [
+        "demo-earrings-04--yellow-gold",
+        "demo-earrings-04--rose-gold"
+      ]
+    },
+    {
+      "product": "demo-earrings-05",
+      "title": "Vesper Faux-Pearl Chandeliers",
+      "status": "active",
+      "variants": 1,
+      "withStock": 0,
+      "priceMinPaise": 249900,
+      "priceMaxPaise": 249900,
+      "sampleSkus": [
+        "demo-earrings-05--standard"
+      ]
+    },
+    {
+      "product": "demo-earrings-06",
+      "title": "Clio Petit Hoops",
+      "status": "active",
+      "variants": 2,
+      "withStock": 0,
+      "priceMinPaise": 89900,
+      "priceMaxPaise": 89900,
+      "sampleSkus": [
+        "demo-earrings-06--polished",
+        "demo-earrings-06--satin"
+      ]
+    },
+    {
+      "product": "demo-necklace-01",
+      "title": "Celeste Pendant Necklace",
+      "status": "active",
+      "variants": 2,
+      "withStock": 0,
+      "priceMinPaise": 249900,
+      "priceMaxPaise": 249900,
+      "sampleSkus": [
+        "demo-necklace-01--rose-gold",
+        "demo-necklace-01--yellow-gold"
+      ]
+    },
+    {
+      "product": "demo-necklace-02",
+      "title": "Elara Box Chain",
+      "status": "active",
+      "variants": 2,
+      "withStock": 0,
+      "priceMinPaise": 149900,
+      "priceMaxPaise": 169900,
+      "sampleSkus": [
+        "demo-necklace-02--45-cm",
+        "demo-necklace-02--40-cm"
+      ]
+    },
+    {
+      "product": "demo-necklace-03",
+      "title": "Lyra Duo Layering Set",
+      "status": "active",
+      "variants": 2,
+      "withStock": 0,
+      "priceMinPaise": 219900,
+      "priceMaxPaise": 239900,
+      "sampleSkus": [
+        "demo-necklace-03--40-cm",
+        "demo-necklace-03--45-cm"
+      ]
+    },
+    {
+      "product": "demo-necklace-04",
+      "title": "Seraphina Rivière Collar",
+      "status": "active",
+      "variants": 1,
+      "withStock": 0,
+      "priceMinPaise": 449900,
+      "priceMaxPaise": 449900,
+      "sampleSkus": [
+        "demo-necklace-04--standard"
+      ]
+    },
+    {
+      "product": "demo-necklace-05",
+      "title": "Nora Halo Pendant",
+      "status": "active",
+      "variants": 2,
+      "withStock": 0,
+      "priceMinPaise": 179900,
+      "priceMaxPaise": 179900,
+      "sampleSkus": [
+        "demo-necklace-05--rose-gold",
+        "demo-necklace-05--yellow-gold"
+      ]
+    },
+    {
+      "product": "demo-necklace-06",
+      "title": "Talia Paperclip Link Chain",
+      "status": "active",
+      "variants": 2,
+      "withStock": 0,
+      "priceMinPaise": 119900,
+      "priceMaxPaise": 134900,
+      "sampleSkus": [
+        "demo-necklace-06--40-cm",
+        "demo-necklace-06--45-cm"
+      ]
+    },
+    {
+      "product": "demo-ring-01",
+      "title": "Aurelia Solitaire Ring",
+      "status": "active",
+      "variants": 27,
+      "withStock": 0,
+      "priceMinPaise": 199900,
+      "priceMaxPaise": 219900,
+      "sampleSkus": [
+        "demo-ring-01--rose-gold--11",
+        "demo-ring-01--rose-gold--18",
+        "demo-ring-01--rose-gold--13"
+      ]
+    },
+    {
+      "product": "demo-ring-02",
+      "title": "Solenne Bezel Signet Ring",
+      "status": "active",
+      "variants": 18,
+      "withStock": 0,
+      "priceMinPaise": 169900,
+      "priceMaxPaise": 169900,
+      "sampleSkus": [
+        "demo-ring-02--rose-gold--13",
+        "demo-ring-02--yellow-gold--17",
+        "demo-ring-02--yellow-gold--10"
+      ]
+    },
+    {
+      "product": "demo-ring-03",
+      "title": "Verona Stacking Trio",
+      "status": "active",
+      "variants": 27,
+      "withStock": 0,
+      "priceMinPaise": 129900,
+      "priceMaxPaise": 139900,
+      "sampleSkus": [
+        "demo-ring-03--rose-gold--16",
+        "demo-ring-03--white-gold--16",
+        "demo-ring-03--white-gold--18"
+      ]
+    },
+    {
+      "product": "demo-ring-04",
+      "title": "Lia Contoured Band",
+      "status": "active",
+      "variants": 27,
+      "withStock": 0,
+      "priceMinPaise": 99900,
+      "priceMaxPaise": 109900,
+      "sampleSkus": [
+        "demo-ring-04--yellow-gold--14",
+        "demo-ring-04--rose-gold--15",
+        "demo-ring-04--rose-gold--16"
+      ]
+    },
+    {
+      "product": "demo-ring-05",
+      "title": "Noemi Cathedral Solitaire",
+      "status": "active",
+      "variants": 18,
+      "withStock": 0,
+      "priceMinPaise": 229900,
+      "priceMaxPaise": 229900,
+      "sampleSkus": [
+        "demo-ring-05--rose-gold--10",
+        "demo-ring-05--rose-gold--13",
+        "demo-ring-05--yellow-gold--15"
+      ]
+    },
+    {
+      "product": "demo-ring-06",
+      "title": "Sora Satin Signet Band",
+      "status": "active",
+      "variants": 2,
+      "withStock": 0,
+      "priceMinPaise": 79900,
+      "priceMaxPaise": 79900,
+      "sampleSkus": [
+        "demo-ring-06--14",
+        "demo-ring-06--12"
+      ]
+    }
+  ],
+  "note": "All active catalogue variants currently have availableStock=0. Pay Later not enabled. Owner must approve genuine stock quantities before activation."
+}
