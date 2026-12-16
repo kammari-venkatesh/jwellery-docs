@@ -18,13 +18,15 @@ Demonstration availability should be set `false` before commercial launch (`DEMO
 3. CSRF origins cover www + admin hosts.
 4. Ops runbook for cancel/restore and fulfilment transitions.
 5. Legal/ops sign-off on Pay Later (no online capture).
+6. **Index migration before traffic:** run `backend/scripts/prepare-storage.mjs --plan` then `--apply` on the target DB so new `CommerceOrder` indexes (orderNumber, state filters, paymentMethod) exist. Until applied, `checkCommerceStorage()` fails and the whole customer commerce surface (`/me/cart`, addresses, orders) returns 503 — not only placement.
 
 ## Enable sequence
 
 1. Deploy code with flags **off**.
-2. Verify health + existing catalogue/admin.
-3. Staging: set `PAY_LATER_ORDERS_ENABLED=true`, place one order, confirm Mongo document, cancel restore, admin pack→ship→deliver.
-4. Production: enable pay-later only after staging sign-off. Keep `ONLINE_PAYMENTS_ENABLED=false`.
+2. Apply additive indexes via `prepare-storage.mjs --apply` and confirm readiness (commerce writes available).
+3. Verify health + existing catalogue/admin.
+4. Staging: set `PAY_LATER_ORDERS_ENABLED=true`, place one order, confirm Mongo document, cancel restore, admin pack→ship→deliver.
+5. Production: enable pay-later only after staging sign-off. Keep `ONLINE_PAYMENTS_ENABLED=false`.
 
 ## Rollback
 
