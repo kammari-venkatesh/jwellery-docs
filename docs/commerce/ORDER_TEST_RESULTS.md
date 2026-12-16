@@ -157,9 +157,8 @@ Without `E2E_PAY_LATER=1` the spec reports `3 skipped`.
 - Pre-existing, unrelated live failures (also on `7ea4edd`): `commerce.live` production 401-vs-503,
   mutation `display` field, checkout validation query count; `vercelHandler` 401-vs-503;
   `productMedia` catalogue-import setup. Stale tests vs. earlier phases; not pay-later regressions.
-- Admin order detail always renders the static "Commercial operations are disabled" notice
-  (`OrderStudioUi.jsx` `OperationsNotice`), even when pay-later is on and fulfilment works. Copy
-  should be flag-aware before launch.
+- ~~Admin orders notice was static "Commercial operations are disabled"~~ — fixed: now driven by
+  server-reported `capabilities` on `/admin/orders/stats` (see `IMPLEMENTATION_TRACKER.md`).
 - Staging verification with real catalogue stock and the production index migration still need
   to happen per `ORDER_PRODUCTION_RELEASE_PLAN.md`.
 

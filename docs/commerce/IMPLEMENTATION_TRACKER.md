@@ -33,7 +33,7 @@ Status as of 2026-12-16. Production flags: `PAY_LATER_ORDERS_ENABLED=false`,
 | No regressions in existing live suites | DONE | Remaining failures reproduce identically on pre-feature `7ea4edd` |
 | Staging with real catalogue stock | TODO | Per `ORDER_PRODUCTION_RELEASE_PLAN.md` |
 | Production index migration | TODO | `prepare-storage.mjs --plan/--apply` on the target DB before enabling |
-| Flag-aware admin "Commercial operations are disabled" notice | TODO | Static copy in `OrderStudioUi.jsx` contradicts working fulfilment |
+| Flag-aware admin "Commercial operations are disabled" notice | DONE | `GET /admin/orders/stats` now returns `capabilities {payLaterOrders, onlinePayments}`; `OperationsNotice` renders from it (disabled copy only when both off; neutral "status unavailable" if unreadable). Unit-tested; live stats assertion added (not re-run against Mongo) |
 | Production enable | NOT STARTED | Requires staging sign-off |
 
 Details and raw outputs: [ORDER_TEST_RESULTS.md](./ORDER_TEST_RESULTS.md).
