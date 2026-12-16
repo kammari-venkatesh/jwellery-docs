@@ -34,8 +34,21 @@ Demonstration availability should be set `false` before commercial launch (`DEMO
 2. Existing confirmed orders remain manageable via admin fulfilment/cancel.
 3. Do not delete order collections.
 
+## Staging deploy sequence (approval required before push)
+
+1. Push `feat/pay-later-orders` backend and frontend (no force-push).
+2. Deploy backend to staging with `PAY_LATER_ORDERS_ENABLED=false` and `ONLINE_PAYMENTS_ENABLED=false`.
+3. Run `MONGODB_URI=… node scripts/prepare-storage.mjs --plan <stagingDb>` then `--apply <stagingDb>`.
+4. Confirm readiness / commerce writes available with flags still off.
+5. Deploy frontend (client + admin) to staging.
+6. Optional staged enable: set `PAY_LATER_ORDERS_ENABLED=true` on staging only; place one real-stock order; verify Mongo + admin address + cancel restore.
+7. Keep production flags false until separate owner approval.
+
+Independent audit verdict: **READY_FOR_STAGING** — see `FINAL_INTEGRATION_AUDIT.md`.
+
 ## Out of scope this release
 
 - Razorpay / UPI / cards
 - Fabricated delivery ETAs or PIN serviceability
 - Auto-enable on Vercel production
+- Admin “mark payment collected” for out-of-band pay-later capture (collected revenue correctly stays ₹0 until added)
