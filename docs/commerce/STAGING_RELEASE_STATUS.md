@@ -1,59 +1,44 @@
-# Staging release status — pay-later orders
+# Release status — pay-later orders (existing infrastructure)
 
 **Date:** 16 December 2026  
-**Code verdict for merge/staging prep:** feature branches pushed (see below)  
-**Isolated staging deploy:** **BLOCKED** pending owner-provided staging MongoDB and Vercel staging/preview env
+**Verdict:** **READY_FOR_CONTROLLED_PRODUCTION_DEPLOY** (Pay Later stays **disabled** until inventory/pricing eligibility)
 
-## Pushed commits
+New Atlas/Vercel/Firebase projects: **cancelled**. See `CONTROLLED_PRODUCTION_RELEASE.md`.
 
-| Repo | Branch | HEAD |
-|------|--------|------|
-| jwellery-backend (client) | `feat/pay-later-orders` | `fe1bbe5` (includes payment ledger) |
-| jwellery-frontend (client) | `feat/pay-later-orders` | `7a7b9ac` |
+## Feature commits
 
-Prior audit HEADs `f39e1f5` / `4af40b2` / `3abde0c` remain ancestors.
+| Repo | Branch | HEAD | PR | Checks |
+|------|--------|------|----|--------|
+| jwellery-backend | `feat/pay-later-orders` | `fe1bbe5` | [#2](https://github.com/ayrishfashionjewellery-lang/jwellery-backend/pull/2) | SUCCESS, MERGEABLE |
+| jwellery-frontend | `feat/pay-later-orders` | `7a7b9ac` | [#3](https://github.com/ayrishfashionjewellery-lang/jwellery-frontend/pull/3) | SUCCESS, MERGEABLE |
 
-## Why staging deploy is blocked
+## Existing infra (verified)
 
-1. **No Vercel CLI** in this environment (`vercel` not installed). Preview/staging deploys need CLI or dashboard action.
-2. **No isolated staging MongoDB URI** was provided. Using production Atlas would violate the isolation rule.
-3. Creating a new paid Atlas/Vercel project requires explicit approval.
+- Atlas `mqh7sqq.mongodb.net` — writable RS; DBs include `ayra_production` + `jewellery_dev`
+- Production API ready: `https://jwellery-backend-theta.vercel.app/api/v1/ready`
+- Domain / Firebase / Vercel Production projects already configured
+- Same-cluster `jewellery_dev` is sufficient if further isolated rehearsal is needed
+- Production `commerceorders` count: **0**
 
-### What is ready once you provide staging credentials
-
-```bash
-# Backend staging env (example)
-PAY_LATER_ORDERS_ENABLED=false   # first deploy
-ONLINE_PAYMENTS_ENABLED=false
-MONGODB_URI=<staging-replica-set-uri>/<staging_db>
-CLIENT_ORIGIN=https://<staging-frontend>
-ADMIN_ORIGIN=https://<staging-frontend>
-DEMONSTRATION_AVAILABILITY=false
-
-# Then:
-node scripts/prepare-storage.mjs --plan <staging_db>
-node scripts/prepare-storage.mjs --apply <staging_db>
-# Redeploy backend, then enable PAY_LATER_ORDERS_ENABLED=true on staging only
-```
-
-## Local verification completed (this phase)
+## Regression (reconfirmed)
 
 | Suite | Result |
 |-------|--------|
 | Backend unit | 243 passed |
-| Live pay-later (incl. manual payment) | 10/10 |
 | Admin unit | 85 passed |
-| Playwright mobile-390 / tablet-768 / desktop-1440 | **3/3 passed** (`--workers=1`) |
+| Prior live + Playwright 3 viewports | passed (isolated local DB; not production) |
 
-Screenshots: `docs/commerce/evidence/responsive-e2e/`
+## Index plan (`ayra_production`, not applied yet)
 
-## Manual payment
+Six additive `commerceorders` indexes pending (orderNumber, state filters, paymentLedger requestKey). `--apply` required before/at deploy so commerce readiness does not 503.
 
-- `POST /admin/orders/:id/charges` — confirm shipping/tax → determined payable  
-- `POST /admin/orders/:id/manual-payments` — external cash/bank/UPI ledger  
-- Paid only when outstanding reaches 0  
-- Distinct from provider-verified payments (`source: manual_external`)
+## Minimum steps remaining
 
-## Production flags
+1. Production flags already being set to `false` (Pay Later / online payments / demonstration).
+2. `prepare-storage --plan/--apply ayra_production` (owner-approved write).
+3. Merge PR #2 + #3 → Vercel Production deploy.
+4. Verify `/ready`; keep ordering disabled.
+5. Owner confirms inventory + pricing eligibility.
+6. Then set `PAY_LATER_ORDERS_ENABLED=true` only. Keep Razorpay/`ONLINE_PAYMENTS_ENABLED=false`.
 
-Remain **disabled**. Do not enable without approval.
+Do not create test orders in `ayra_production` before step 5–6.
