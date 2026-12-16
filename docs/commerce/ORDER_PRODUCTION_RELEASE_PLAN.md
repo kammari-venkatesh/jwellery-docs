@@ -18,7 +18,7 @@ Demonstration availability should be set `false` before commercial launch (`DEMO
 3. CSRF origins cover www + admin hosts.
 4. Ops runbook for cancel/restore and fulfilment transitions.
 5. Legal/ops sign-off on Pay Later (no online capture).
-6. **Index migration before traffic:** run `backend/scripts/prepare-storage.mjs --plan` then `--apply` on the target DB so new `CommerceOrder` indexes (orderNumber, state filters, paymentMethod) exist. Until applied, `checkCommerceStorage()` fails and the whole customer commerce surface (`/me/cart`, addresses, orders) returns 503 — not only placement.
+6. **Index migration before traffic:** run `backend/scripts/prepare-storage.mjs --plan` then `--apply` on the target DB so new `CommerceOrder` indexes (orderNumber, state filters, paymentMethod) exist. Until applied, `checkCommerceStorage()` fails and the whole customer commerce surface (`/me/cart`, addresses, orders) returns 503 — not only placement. The `orderNumber` index is unique with `partialFilterExpression: { orderNumber: { $type: 'string' } }` (never sparse; readiness rejects sparse indexes). If an earlier dry run created a sparse `orderNumber_1`, drop it before `--apply`. Verified locally from a pre-feature database: `--apply` ends with "Authentication, catalogue and commerce storage verified".
 
 ## Enable sequence
 
